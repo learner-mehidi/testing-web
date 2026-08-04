@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>My_ML_Roadmap</title>
+<style>
+  :root{
+    --bg: #14201b;
+    --panel: #1b2a23;
+    --line: #2c3d34;
+    --cream: #ece6d9;
+    --muted: #8fa79a;
+    --accent: #c98a4b;
+  }
+  *{box-sizing:border-box;}
+  html,body{
+    margin:0; padding:0; height:100%;
+    background:var(--bg);
+    color:var(--cream);
+    font-family: "Georgia", "Iowan Old Style", serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body{
+    display:flex;
+    flex-direction:column;
+    min-height:100vh;
+    min-height:100dvh;
+  }
+
+  header{
+    padding: 18px 16px 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .eyebrow{
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 6px;
+  }
+  h1{
+    margin: 0;
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+  }
+
+  nav{
+    display:flex;
+    gap: 8px;
+    padding: 12px 16px;
+    overflow-x: auto;
+    overflow-y: visible;
+    border-bottom: 1px solid var(--line);
+    background: var(--panel);
+    -webkit-overflow-scrolling: touch;
+  }
+  nav::-webkit-scrollbar{ display:none; }
+  #subTabs{ border-bottom: 1px solid var(--line); }
+  #subTabs.hidden{ display:none; }
+  .tab{
+    flex: 0 0 auto;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 14px;
+    line-height: 1.4;
+    padding: 9px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tab.active{
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #1b120a;
+    font-weight: 600;
+  }
+
+  main{
+    flex: 1;
+    display:flex;
+    align-items:flex-start;
+    justify-content:center;
+    padding: 16px;
+  }
+  .content-row{
+    display:flex;
+    gap: 10px;
+    width:100%;
+    max-width: 1000px;
+  }
+  .content-row.hidden{ display:none; }
+  .sidebar{
+    flex: 0 0 128px;
+    max-height: 55vh;
+    overflow-y: auto;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--panel);
+  }
+  .sidebar.hidden{ display:none; }
+  .video-item{
+    display:flex;
+    align-items:flex-start;
+    gap: 7px;
+    width:100%;
+    padding: 9px 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  .video-item:last-child{ border-bottom:none; }
+  .progress-circle{
+    flex: 0 0 14px;
+    width: 14px; height: 14px;
+    margin-top: 2px;
+    border-radius: 50%;
+    border: 1.5px solid var(--muted);
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+  }
+  .progress-circle.done{
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .video-title-btn{
+    flex: 1 1 auto;
+    text-align:left;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 11.5px;
+    line-height:1.35;
+    color: var(--muted);
+    background: transparent;
+    border:none;
+    padding:0;
+    cursor:pointer;
+  }
+  .video-title-btn.active{ color: var(--accent); font-weight:600; }
+  .sidebar-msg{
+    padding: 10px; font-size: 12px; color: var(--muted);
+    font-family: -apple-system, sans-serif;
+  }
+  .player-wrap{ flex: 1 1 auto; min-width: 0; }
+
+  .frame-outer{
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #000;
+    border: 1px solid var(--line);
+  }
+  .frame-outer iframe{
+    position: absolute;
+    top:0; left:0;
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+  .caption{
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 12px;
+    color: var(--muted);
+    margin: 10px 2px 0;
+  }
+
+  /* Home / roadmap view */
+  .home-view{
+    width:100%;
+    max-width: 700px;
+  }
+  .home-view.hidden{ display:none; }
+  .phase-block{
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--panel);
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .phase-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap: 8px;
+    width:100%;
+    padding: 14px 16px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    text-align:left;
+  }
+  .phase-title{
+    font-family: "Georgia", "Iowan Old Style", serif;
+    color: var(--accent);
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
+  }
+  .phase-chevron{
+    flex: 0 0 auto;
+    color: var(--cream);
+    font-size: 13px;
+    transition: transform .2s ease;
+  }
+  .phase-chevron.open{ transform: rotate(90deg); }
+  .phase-items{
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .25s ease;
+  }
+  .phase-items.open{ max-height: 900px; }
+  .topic-row{
+    display:flex;
+    align-items:center;
+    gap: 10px;
+    padding: 9px 16px 9px 20px;
+    border-top: 1px solid var(--line);
+  }
+  .topic-label{
+    flex: 1 1 auto;
+    text-align:left;
+    font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 13.5px;
+    color: var(--cream);
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: default;
+  }
+  .topic-label.linked{
+    color: var(--accent);
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .topic-label.linked:hover{ text-decoration: underline; }
+
+  footer{
+    padding: 10px 16px 20px;
+    text-align:center;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 11px;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="eyebrow"><i>ML_Roadmap · Playlists · Notes </i></p>
+  <h1 id="playlistTitle">Home</h1>
+</header>
+
+<nav id="tabs"></nav>
+<nav id="subTabs" class="hidden"></nav>
+
+<main>
+  <div class="home-view hidden" id="homeView"></div>
+
+  <div class="content-row hidden" id="contentRow">
+    <aside class="sidebar" id="sidebar">
+      <div id="videoList"></div>
+    </aside>
+    <div class="player-wrap">
+      <div class="frame-outer">
+        <iframe
+          id="player"
+          src=""
+          title="Player"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <p class="caption" id="caption">Videos play in order, one after another. Nothing outside this list will show up.</p>
+      <a id="openDoc" href="#" target="_blank" style="display:none; margin-top:10px; font-family: -apple-system, sans-serif; font-size:13px; color:#c98a4b;">Open in Google Docs app →</a>
+    </div>
+  </div>
+</main>
+<footer>Tap a tab above to switch views</footer>
+
+<script>
+/* ======================================================================
+   CONFIG — edit these to change tabs, playlists, or the roadmap outline
+   ====================================================================== */
+
+const YT_API_KEY = "AIzaSyABRz4nOk7VSvqJYL4A851wtHdg-r_P2os";
+const MAX_VIDEOS = 100;
+
+// Top-level tabs. type: "home" | "group" (playlist tabs) | "doc" (Google Doc)
+const TABS = [
+  { label: "Overview", type: "home" },
+  {
+    label: "Mathematics",
+    type: "group",
+    children: [
+      // index 0, 1, 2 below are referenced from ROADMAP items via `link`
+      { label: "Linear Algebra",           id: "PL221E2BBF13BECF6C" },
+      { label: "Probability & Statistics", id: "PLUl4u3cNGP60A3XMwZ5sep719_nh95qOe" },
+      { label: "Python Programming",       id: "PLUl4u3cNGP62A-ynp6v6-LGBCzeH3VAQB" },
+      { label: "Database & SQL",          id: "PLgH5QX0i9K3ohVxegHxuyvg1GsA48rCC3" },
+    ]
+  },
+  { label: "TrackNote", type: "doc", id: "1Q4dCqwo084Acf9MoPeN1CJLxIGzIB-h6" }
+];
+
+// The Overview page. Each item can optionally have `link: <childIndex>`
+// to jump to that entry in the "Mathematics" group's children list above.
+const ROADMAP = [
+  {
+    title: "Phase 1: Foundations & Data Preparation",
+    duration: "(Month 1-2)",
+    items: [
+      { label: "Linear Algebra", link: 0 },
+      { label: "Calculus", url: "https://courses.learn.mit.edu/learn/course/course-v1:MITxT+18.01.2x+3T2024/home" },
+      { label: "Probability & Statistics", link: 1 },
+      { label: "Python Programming", link: 2 },
+      { label: "SQL & Relational Databases", link: 3 },
+    ]
+  },
+  {
+    title: "Phase 2: Classical Machine Learning",
+    duration: "(Month 3-4)",
+    items: [
+      { label: "ML Fundamentals & Algorithms" },
+      { label: "Model Evaluation & Validation" },
+      { label: "Feature Engineering & Preprocessing" },
+      { label: "Scikit-Learn Mastery" }
+    ]
+  },
+  {
+    title: "Phase 3: Deep Learning & Computer Vision / NLP",
+    duration: "(Month 5-6)",
+    items: [
+      { label: "Neural Network Fundamentals" },
+      { label: "Deep Learning Architectures" },
+      { label: "PyTorch Framework (Industry Standard)" },
+      { label: "Pretrained Models & Hugging Face" }
+    ]
+  },
+  {
+    title: "Phase 4: Modern GenAI & Agentic Systems",
+    duration: "(Month 7-8)",
+    items: [
+      { label: "LLMs & Prompt Engineering" },
+      { label: "Vector Databases & Embeddings" },
+      { label: "RAG (Retrieval-Augmented Generation)" },
+      { label: "Orchestration Frameworks" },
+      { label: "Agentic AI Systems" }
+    ]
+  },
+  {
+    title: "Phase 5: MLOps & Production Deployment",
+    duration: "(Month 9+)",
+    items: [
+      { label: "Model Serving & APIs" },
+      { label: "Interactive UI Demos" },
+      { label: "Containerization & Environment" },
+      { label: "LLM Evaluation, Monitoring & CI/CD" }
+    ]
+  }
+];
+
+/* ======================================================================
+   DOM REFERENCES
+   ====================================================================== */
+
+const el = {
+  tabs:        document.getElementById('tabs'),
+  subTabs:     document.getElementById('subTabs'),
+  player:      document.getElementById('player'),
+  title:       document.getElementById('playlistTitle'),
+  frameOuter:  document.querySelector('.frame-outer'),
+  caption:     document.getElementById('caption'),
+  openDocLink: document.getElementById('openDoc'),
+  sidebar:     document.getElementById('sidebar'),
+  videoList:   document.getElementById('videoList'),
+  contentRow:  document.getElementById('contentRow'),
+  homeView:    document.getElementById('homeView'),
+};
+
+let topTabButtons = [];
+let subTabButtons = [];
+
+/* ======================================================================
+   PERSISTENT STORAGE HELPERS
+   (Uses window.storage instead of localStorage — localStorage does not
+   persist reliably inside the Claude artifact sandbox, which is why
+   marked circles were disappearing.)
+   ====================================================================== */
+
+async function storageGetJSON(key, fallback){
+  try {
+    const res = await window.storage.get(key, false);
+    if (res && res.value) return JSON.parse(res.value);
+    return fallback;
+  } catch (e) {
+    return fallback;
+  }
+}
+
+async function storageSetJSON(key, value){
+  try {
+    await window.storage.set(key, JSON.stringify(value), false);
+  } catch (e) {
+    console.error('Storage save failed for key:', key, e);
+  }
+}
+
+function getVideoProgress(playlistId){
+  return storageGetJSON('progress_' + playlistId, {});
+}
+
+async function toggleVideoProgress(playlistId, videoId){
+  const progress = await getVideoProgress(playlistId);
+  progress[videoId] = !progress[videoId];
+  await storageSetJSON('progress_' + playlistId, progress);
+  return progress[videoId];
+}
+
+function getTopicProgress(){
+  return storageGetJSON('roadmapProgress', {});
+}
+
+async function toggleTopicProgress(key){
+  const progress = await getTopicProgress();
+  progress[key] = !progress[key];
+  await storageSetJSON('roadmapProgress', progress);
+  return progress[key];
+}
+
+// Last-viewed tab / sub-tab: cached in memory after an async load at
+// startup, then saved fire-and-forget on change (no need to await
+// these on every navigation click).
+let lastTopTabCache = 0;
+let lastChildCache = {};
+
+async function loadNavCache(){
+  lastTopTabCache = await storageGetJSON('lastTopTab', 0);
+  lastChildCache = await storageGetJSON('lastChildByGroup', {});
+}
+
+function saveLastTopTab(index){
+  lastTopTabCache = index;
+  storageSetJSON('lastTopTab', index);
+}
+
+function saveLastChild(groupIndex, childIndex){
+  lastChildCache[groupIndex] = childIndex;
+  storageSetJSON('lastChildByGroup', lastChildCache);
+}
+
+/* ======================================================================
+   YOUTUBE PLAYLIST FETCHING
+   ====================================================================== */
+
+async function fetchAllPlaylistItems(playlistId){
+  let items = [];
+  let pageToken = '';
+  do {
+    const url = `https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=50&playlistId=${playlistId}&key=${YT_API_KEY}`
+      + (pageToken ? `&pageToken=${pageToken}` : '');
+    const res = await fetch(url);
+    const data = await res.json();
+    if (data.items) items = items.concat(data.items);
+    pageToken = data.nextPageToken || '';
+  } while (pageToken && items.length < MAX_VIDEOS);
+  return items.slice(0, MAX_VIDEOS);
+}
+
+/* ======================================================================
+   PLAYER / SIDEBAR RENDERING
+   ====================================================================== */
+
+function playlistEmbedSrc(playlistId){
+  return `https://www.youtube-nocookie.com/embed/videoseries?list=${playlistId}&rel=0&modestbranding=1&playsinline=1`;
+}
+
+// Now takes the playlist id + index too, so the player loads the exact
+// video the user clicked instead of falling back to playlist defaults.
+function videoEmbedSrc(videoId, playlistId, index){
+  const params = new URLSearchParams({
+    rel: '0',
+    modestbranding: '1',
+    playsinline: '1'
+  });
+  if (playlistId) params.set('list', playlistId);
+  if (typeof index === 'number') params.set('index', String(index + 1));
+  return `https://www.youtube-nocookie.com/embed/${videoId}?${params.toString()}`;
+}
+
+function docEmbedSrc(docId){
+  return `https://docs.google.com/document/d/${docId}/edit?usp=sharing&embedded=true`;
+}
+
+// Forces a real reload of the iframe rather than just reassigning src,
+// which some browsers can silently ignore if the previous embed URL
+// was for the same playlist — this was causing clicks on a specific
+// sidebar video to keep showing the playlist's first video.
+function setPlayerSrc(src){
+  el.player.src = 'about:blank';
+  requestAnimationFrame(() => {
+    el.player.src = src;
+  });
+}
+
+async function loadVideoList(playlistTab){
+  el.videoList.innerHTML = '<p class="sidebar-msg">Loading…</p>';
+  try {
+    const items = await fetchAllPlaylistItems(playlistTab.id);
+    if (!items.length) {
+      el.videoList.innerHTML = '<p class="sidebar-msg">Couldn\'t load list — check API key.</p>';
+      return;
+    }
+
+    el.videoList.innerHTML = '';
+    const progress = await getVideoProgress(playlistTab.id);
+
+    items.forEach((item, i) => {
+      const videoId = item.snippet.resourceId.videoId;
+      el.videoList.appendChild(
+        buildVideoRow(playlistTab, videoId, `${i + 1}. ${item.snippet.title}`, !!progress[videoId], i)
+      );
+    });
+
+    const firstBtn = el.videoList.querySelector('.video-title-btn');
+    if (firstBtn) firstBtn.classList.add('active');
+
+  } catch (err) {
+    el.videoList.innerHTML = '<p class="sidebar-msg">Couldn\'t load list.</p>';
+  }
+}
+
+function buildVideoRow(playlistTab, videoId, titleText, isDone, index){
+  const row = document.createElement('div');
+  row.className = 'video-item';
+
+  const circle = document.createElement('button');
+  circle.className = 'progress-circle' + (isDone ? ' done' : '');
+  circle.setAttribute('aria-label', 'Mark watched');
+  circle.addEventListener('click', async () => {
+    const done = await toggleVideoProgress(playlistTab.id, videoId);
+    circle.classList.toggle('done', done);
+  });
+
+  const titleBtn = document.createElement('button');
+  titleBtn.className = 'video-title-btn';
+  titleBtn.textContent = titleText;
+  titleBtn.addEventListener('click', () => {
+    setPlayerSrc(videoEmbedSrc(videoId, playlistTab.id, index));
+    el.videoList.querySelectorAll('.video-title-btn').forEach(b => b.classList.remove('active'));
+    titleBtn.classList.add('active');
+  });
+
+  row.appendChild(circle);
+  row.appendChild(titleBtn);
+  return row;
+}
+
+function selectPlaylist(tab, groupIndex, childIndex){
+  if (!tab) return;
+
+  el.title.textContent = tab.label;
+
+  if (childIndex !== null && childIndex !== undefined){
+    saveLastChild(groupIndex, childIndex);
+  }
+
+  el.frameOuter.style.aspectRatio = '16 / 9';
+
+  if (tab.type === 'doc') {
+    el.sidebar.classList.add('hidden');
+    setPlayerSrc(docEmbedSrc(tab.id));
+    el.caption.textContent = 'Reference notes for this roadmap.';
+    el.openDocLink.href = `https://docs.google.com/document/d/${tab.id}/edit`;
+    el.openDocLink.style.display = 'inline-block';
+  } else {
+    el.sidebar.classList.remove('hidden');
+    setPlayerSrc(playlistEmbedSrc(tab.id));
+    el.caption.textContent = 'Videos play in order, one after another. Nothing outside this list will show up.';
+    el.openDocLink.style.display = 'none';
+    loadVideoList(tab);
+  }
+}
+
+/* ======================================================================
+   HOME / ROADMAP VIEW
+   ====================================================================== */
+
+async function renderHome(){
+  el.homeView.innerHTML = '';
+  const topicProgress = await getTopicProgress();
+
+  ROADMAP.forEach((phase, phaseIndex) => {
+    el.homeView.appendChild(buildPhaseBlock(phase, phaseIndex, topicProgress));
+  });
+}
+
+function buildPhaseBlock(phase, phaseIndex, topicProgress){
+  const block = document.createElement('div');
+  block.className = 'phase-block';
+
+  const header = document.createElement('button');
+  header.className = 'phase-header';
+
+  const titleP = document.createElement('p');
+  titleP.className = 'phase-title';
+  titleP.textContent = phase.title + (phase.duration ? '  ·  ' + phase.duration : '');
+
+  const chevron = document.createElement('span');
+  chevron.className = 'phase-chevron';
+  chevron.textContent = '▸';
+
+  header.appendChild(titleP);
+  header.appendChild(chevron);
+
+  const itemsWrap = document.createElement('div');
+  itemsWrap.className = 'phase-items';
+  phase.items.forEach((item, itemIndex) => {
+    itemsWrap.appendChild(buildTopicRow(phaseIndex, itemIndex, item, topicProgress));
+  });
+
+  header.addEventListener('click', () => {
+    const isOpen = itemsWrap.classList.toggle('open');
+    chevron.classList.toggle('open', isOpen);
+  });
+
+  block.appendChild(header);
+  block.appendChild(itemsWrap);
+  return block;
+}
+
+function buildTopicRow(phaseIndex, itemIndex, item, topicProgress){
+  const key = phaseIndex + '_' + itemIndex;
+  const row = document.createElement('div');
+  row.className = 'topic-row';
+
+  const circle = document.createElement('button');
+  circle.className = 'progress-circle' + (topicProgress[key] ? ' done' : '');
+  circle.setAttribute('aria-label', 'Mark topic complete');
+  circle.addEventListener('click', async () => {
+    const isDone = await toggleTopicProgress(key);
+    circle.classList.toggle('done', isDone);
+  });
+
+  const isLinked = item.link !== undefined || item.url !== undefined;
+  const label = document.createElement('button');
+  label.className = 'topic-label' + (isLinked ? ' linked' : '');
+  label.textContent = isLinked ? item.label + ' →' : item.label;
+  label.disabled = !isLinked;
+  if (item.link !== undefined){
+    label.addEventListener('click', () => goToPlaylistChild(item.link));
+  } else if (item.url !== undefined){
+    label.addEventListener('click', () => window.open(item.url, '_blank', 'noopener'));
+  }
+
+  row.appendChild(circle);
+  row.appendChild(label);
+  return row;
+}
+
+function goToPlaylistChild(childIndex){
+  const mathIndex = TABS.findIndex(t => t.type === 'group');
+  if (mathIndex === -1) return;
+  selectTopTab(mathIndex, childIndex);
+}
+
+/* ======================================================================
+   TOP-LEVEL / SUB TAB NAVIGATION
+   ====================================================================== */
+
+function renderSubTabs(groupTab, groupIndex){
+  el.subTabs.innerHTML = '';
+  subTabButtons = [];
+
+  groupTab.children.forEach((child, childIndex) => {
+    const btn = document.createElement('button');
+    btn.className = 'tab';
+    btn.textContent = child.label;
+    btn.addEventListener('click', () => {
+      subTabButtons.forEach((b, i) => b.classList.toggle('active', i === childIndex));
+      selectPlaylist(child, groupIndex, childIndex);
+    });
+    el.subTabs.appendChild(btn);
+    subTabButtons.push(btn);
+  });
+}
+
+function selectTopTab(index, forceChildIndex){
+  const tab = TABS[index];
+  if (!tab) return;
+
+  topTabButtons.forEach((btn, i) => btn.classList.toggle('active', i === index));
+  saveLastTopTab(index);
+
+  if (tab.type === 'home'){
+    showHomeView();
+    el.title.textContent = 'Home';
+    renderHome();
+    return;
+  }
+
+  if (tab.type === 'group'){
+    showContentView({ withSubTabs: true });
+    renderSubTabs(tab, index);
+
+    const childIndex = resolveChildIndex(tab, index, forceChildIndex);
+    subTabButtons[childIndex].classList.add('active');
+    selectPlaylist(tab.children[childIndex], index, childIndex);
+    return;
+  }
+
+  // tab.type === 'doc'
+  showContentView({ withSubTabs: false });
+  selectPlaylist(tab, index, null);
+}
+
+function resolveChildIndex(groupTab, groupIndex, forceChildIndex){
+  if (typeof forceChildIndex === 'number') return forceChildIndex;
+  const saved = lastChildCache[groupIndex];
+  if (typeof saved === 'number' && saved >= 0 && saved < groupTab.children.length) return saved;
+  return 0;
+}
+
+function showHomeView(){
+  el.homeView.classList.remove('hidden');
+  el.contentRow.classList.add('hidden');
+  el.subTabs.classList.add('hidden');
+  el.subTabs.innerHTML = '';
+}
+
+function showContentView({ withSubTabs }){
+  el.homeView.classList.add('hidden');
+  el.contentRow.classList.remove('hidden');
+  if (withSubTabs) {
+    el.subTabs.classList.remove('hidden');
+  } else {
+    el.subTabs.classList.add('hidden');
+    el.subTabs.innerHTML = '';
+  }
+}
+
+/* ======================================================================
+   INIT
+   ====================================================================== */
+
+async function init(){
+  TABS.forEach((t, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'tab';
+    btn.textContent = t.label;
+    btn.addEventListener('click', () => selectTopTab(i));
+    el.tabs.appendChild(btn);
+    topTabButtons.push(btn);
+  });
+
+  await loadNavCache();
+
+  let startIndex = lastTopTabCache;
+  if (!(startIndex >= 0 && startIndex < TABS.length)) startIndex = 0;
+
+  selectTopTab(startIndex);
+}
+
+init();
+</script>
+
+</body>
+</html>
